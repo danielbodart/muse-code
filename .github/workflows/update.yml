@@ -9,7 +9,7 @@ name: Weekly update
 #
 # nixpkgs matters little here, because the binary is static and the package has
 # no runtime dependencies. It supplies the builder, the checks and the updater's
-# tools, and an old lock is one that stops being tested.
+# tools, so a fresh lock keeps those working and tested.
 #
 # The moved lock is built and run on both architectures, and its package
 # pushed to Cachix, by the same build action as CI before it lands. That
