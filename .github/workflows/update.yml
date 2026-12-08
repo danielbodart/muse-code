@@ -11,10 +11,10 @@ name: Weekly update
 # no runtime dependencies. It supplies the builder, the checks and the updater's
 # tools, so a fresh lock keeps those working and tested.
 #
-# The moved lock is built and run on both architectures, and its package
-# pushed to Cachix, by the same build action as CI before it lands. That
-# matters doubly here: a push made with GITHUB_TOKEN does not trigger CI, so
-# nothing else would ever build it. It lands as "Weekly update: <inputs>".
+# The moved lock is built and run on both architectures, by the same build
+# action as CI, before it lands. That matters doubly here: a push made with
+# GITHUB_TOKEN does not trigger CI, so nothing else would ever build it. It
+# lands as "Weekly update: <inputs>".
 on:
   schedule:
     - cron: "23 21 * * 0"
@@ -84,8 +84,7 @@ jobs:
           path: flake.lock
           retention-days: 1
 
-  # The gate, and the Cachix push of the package output: the build action
-  # pushes them once they have built and run.
+  # The gate: nothing lands until it has built and run on both architectures.
   verify:
     needs: update
     if: needs.update.outputs.locked == 'true'
@@ -108,7 +107,6 @@ jobs:
       - uses: ./.github/actions/build
         with:
           system: ${{ matrix.system }}
-          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   commit:
@@ -131,6 +129,6 @@ jobs:
           git add flake.lock
           git commit \
             -m "Weekly update: $MOVED" \
-            -m "Built and run on x86_64-linux and aarch64-linux, and pushed to Cachix, before landing."
+            -m "Built and run on x86_64-linux and aarch64-linux before landing."
           git pull --rebase origin trunk
           git push origin HEAD:trunk

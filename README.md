@@ -121,23 +121,17 @@ Meta's `install.sh` installs a launcher script that updates the binary in the
 background. This flake does not include that launcher, so `muse` changes only
 when you update your flake input.
 
-## Binary cache
+## No binary cache
 
-CI pushes both architectures to `https://danielbodart.cachix.org`. The flake
-offers this cache through `nixConfig`, but Nix applies that only for a trusted
-user. On NixOS, set it in your configuration:
+This flake has no binary cache. There is nothing to compile or patch, so Nix
+downloads the binary directly from Meta. The download is more than 400 MB.
+
+For the same reason, you can make the flake use your own nixpkgs without a
+loss:
 
 ```nix
-nix.settings = {
-  substituters = [ "https://danielbodart.cachix.org" ];
-  trusted-public-keys = [
-    "danielbodart.cachix.org-1:751qv4GxLFJCThWMEw1WL6kUqY0DpF6oqPqsLKnnEwU="
-  ];
-};
+inputs.muse-code.inputs.nixpkgs.follows = "nixpkgs";
 ```
-
-Without the cache, Nix downloads the binary from Meta, which is more than
-400 MB. There is nothing to compile.
 
 ## Sandbox
 

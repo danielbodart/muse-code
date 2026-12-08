@@ -9,13 +9,6 @@ inputs:
   system:
     description: Nix system double, used only in log output.
     required: true
-  cachix-auth-token:
-    description: >-
-      Write token for the danielbodart Cachix cache. Optional: without one the
-      build still runs, it just is not pushed anywhere. CI passes it only on
-      trunk.
-    required: false
-    default: ""
   github-token:
     description: Token for Nix's GitHub API access, to avoid rate limits.
     required: true
@@ -28,13 +21,6 @@ runs:
         extra_nix_config: |
           experimental-features = nix-command flakes
           access-tokens = github.com=${{ inputs.github-token }}
-
-    # Pulls only: what is pushed is named below.
-    - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-      with:
-        name: danielbodart
-        authToken: ${{ inputs.cachix-auth-token }}
-        skipPush: true
 
     - name: nix flake check
       shell: bash
@@ -58,13 +44,6 @@ runs:
           echo "expected $expected" >&2
           exit 1
         }
-
-    # The package output and its closure, and nothing else: not the checks'
-    # builds (the cache's 5 GB free tier).
-    - name: Push the package to Cachix
-      if: inputs.cachix-auth-token != ''
-      shell: bash
-      run: nix build --print-out-paths .#muse-code | cachix push danielbodart
 
     - name: Report closure size
       shell: bash
