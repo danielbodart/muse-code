@@ -127,13 +127,12 @@ jobs:
           git push origin HEAD:trunk
 
           # A tag per release, so a consumer can pin one exactly. Meta's
-          # release name is <version>-<build> (1.4.28-R10562.1), and the tag
-          # is the short v<version>. If Meta ever
-          # republishes a version under a new build, that tag is taken and
-          # the new one carries the build too (v1.4.28.10562.1), rather than
-          # failing the release or moving a tag someone has pinned. Digits and
-          # dots only, so it sorts between its neighbours and tools that follow
-          # v[0-9.]+ tags still see it.
+          # release name is <version>-<build> (1.4.28-R10562.1), and the tag is
+          # the short v<version>. If Meta ever republishes a version under a
+          # new build, that tag is taken and the new one carries the build too
+          # (v1.4.28.10562.1), rather than failing the release or moving a tag
+          # someone has pinned. Digits and dots only, so it sorts between its
+          # neighbours and tools that follow v[0-9.]+ tags still see it.
           tag="v$VERSION"
           if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
             tag="v$VERSION.${BUILD#R}"
