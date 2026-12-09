@@ -42,6 +42,59 @@ This flake is not official. Meta does not maintain or endorse it.
 
 ### Home Manager
 
+The flake has a module, `programs.muse-code`. It installs the package and
+writes the configuration:
+
+```nix
+{
+  imports = [ inputs.muse-code.homeModules.default ];
+
+  programs.mcp = {
+    enable = true;
+    servers.docs.url = "https://example.com/mcp";
+  };
+
+  programs.muse-code = {
+    enable = true;
+    enableMcpIntegration = true;
+    context = ./AGENTS.md;
+  };
+}
+```
+
+| Option | Effect |
+| --- | --- |
+| `package` | The package to install. `null` installs nothing. |
+| `useForeignConfig` | `false` stops Muse Code from reading the Claude Code and Codex configuration. |
+| `enableMcpIntegration` | Adds the servers in `programs.mcp.servers`. |
+| `mcpServers` | Adds servers for Muse Code only. They replace shared servers with the same name. |
+| `settings` | The content of `settings.json`. |
+| `context` | Your rules for all projects, as text or a path. |
+| `skills` | Skills, as a directory or an attribute set. |
+
+The files go in `$XDG_CONFIG_HOME/muse`. Before you use the module, read these
+notes:
+
+- **Home Manager version.** The module needs `lib.hm.mcp`. The current
+  `release-26.05` branch has it. Older versions do not.
+- **Read-only settings.** If the module writes `settings.json`, Muse Code cannot
+  change it. Commands such as `muse mcp add` and `muse skills disable` fail.
+  Make the change in Nix.
+- **MCP servers are optional by default.** Muse Code skips an optional server
+  that does not start. Set `mode = "required"` to stop the run instead.
+- **Header variables.** Muse Code reads `${VAR}` in a server's configuration. The
+  module does not convert the syntax of other agents, such as `{env:VAR}`.
+- **Rules from other agents.** Muse Code uses `context` if you set it. If not, it
+  uses `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
+- **Skills from other agents.** Muse Code also reads `~/.agents/skills`,
+  `~/.claude/skills` and `~/.codex/skills`. If two skills have the same name, it
+  uses one and skips the other. A skill in `skills` has priority.
+- **Only the Muse Code configuration.** Set `useForeignConfig = false`. Muse
+  Code then does not read the rules and skills of Claude Code and Codex. It still
+  reads `$XDG_CONFIG_HOME/muse` and `~/.agents/skills`.
+
+To install only the package:
+
 ```nix
 home.packages = [ inputs.muse-code.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 ```
@@ -146,7 +199,7 @@ The sandbox needs unprivileged user namespaces. NixOS enables them by default.
 
 ```bash
 nix develop                   # curl, jq, shellcheck, nixfmt
-nix flake check               # build the package, run shellcheck, check the pin
+nix flake check               # build the package, test the module, run shellcheck, check the pin
 ./scripts/update.sh           # update sources.json (downloads both binaries)
 ./scripts/update.sh --check   # exit non-zero if a newer release exists
 ./scripts/update.sh --force   # download and write again, even if current

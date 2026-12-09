@@ -34,6 +34,17 @@
     {
       overlays.default = overlay;
 
+      # programs.muse-code for Home Manager. The two names are one module.
+      homeModules = {
+        default = self.homeModules.muse-code;
+        # The key lets two modules import it without declaring the options twice.
+        muse-code = {
+          key = "muse-code#homeModules.muse-code";
+          _file = ./home-module.nix;
+          imports = [ (import ./home-module.nix self) ];
+        };
+      };
+
       packages = forAllSystems (
         system:
         let
@@ -64,6 +75,12 @@
         in
         {
           inherit (self.packages.${system}) muse-code;
+
+          home-module = import ./home-module-check.nix {
+            inherit pkgs;
+            inherit (self.packages.${system}) muse-code;
+            homeModule = self.homeModules.default;
+          };
 
           # sources.json is machine-written, and everything the build trusts
           # is in it. This catches a hand edit that leaves it inconsistent
