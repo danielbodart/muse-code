@@ -15,6 +15,25 @@ This flake is not official. Meta does not maintain or endorse it.
 }
 ```
 
+## Why use this flake
+
+- **Current releases.** A job reads Meta's release feed each hour. It tags each
+  new release, so you can follow or pin a version.
+- **Checked downloads.** The update script checks the SHA-256 and the size of
+  each binary against Meta's manifest. Nix checks the hash again at each fetch.
+- **Tested before release.** CI builds and runs the binary on `x86_64-linux` and
+  `aarch64-linux` before a release lands on `trunk`.
+- **Unchanged binary.** The package installs Meta's static binary as it is. It
+  has no wrapper and no runtime dependencies.
+- **Package and overlay.** Use `packages.<system>.default`, or add
+  `pkgs.muse-code` with `overlays.default`.
+- **Home Manager module.** `programs.muse-code` writes the configuration. It
+  adds the MCP servers in `programs.mcp`, your rules file and your skills.
+- **Safe MCP default.** A server is optional unless you mark it as required. If
+  an optional server does not start, Muse Code continues without it.
+- **Own configuration only.** Set `useForeignConfig = false` to stop Muse Code
+  from reading the Claude Code and Codex rules and skills.
+
 ## Install
 
 ### NixOS
