@@ -1,16 +1,16 @@
 {
-  "version": "1.5.0",
-  "build": "R11039.1",
+  "version": "1.5.1",
+  "build": "R11278.1",
   "sources": {
     "x86_64-linux": {
-      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.0-R11039.1&file=muse-x86-linux",
-      "hash": "sha256-fboB0QZaRl8w25ogQswlfP11SXXzQxPib0roq1JAQo0=",
-      "size": 498849176
+      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.1-R11278.1&file=muse-x86-linux",
+      "hash": "sha256-KxBY4q/z7Z5dgMB6nik7qQ8nQJ764LHZ3/cowyGX++w=",
+      "size": 515241240
     },
     "aarch64-linux": {
-      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.0-R11039.1&file=muse-aarch64-linux",
-      "hash": "sha256-+T1Q938oNE/jyhDRXNMRFAiOQdJp5bA6idU2KvFphmY=",
-      "size": 447008936
+      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.1-R11278.1&file=muse-aarch64-linux",
+      "hash": "sha256-EyQgqk/E/FOt/qJEQydLxi/lZIpEmHhUCWgD/Efp8N4=",
+      "size": 459591720
     }
   }
 }
