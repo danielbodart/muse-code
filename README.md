@@ -41,7 +41,7 @@ This flake is not official. Meta does not maintain or endorse it.
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     muse-code.url = "github:danielbodart/muse-code";
   };
 
@@ -94,8 +94,8 @@ writes the configuration:
 The files go in `$XDG_CONFIG_HOME/muse`. Before you use the module, read these
 notes:
 
-- **Home Manager version.** The module needs `lib.hm.mcp`. The current
-  `release-26.05` branch has it. Older versions do not.
+- **Home Manager version.** The module needs `lib.hm.mcp`. The `master` and
+  `release-26.05` branches have it. Older versions do not.
 - **Read-only settings.** If the module writes `settings.json`, Muse Code cannot
   change it. Commands such as `muse mcp add` and `muse skills disable` fail.
   Make the change in Nix.

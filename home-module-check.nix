@@ -10,11 +10,11 @@
 let
   # Fetched here and not a flake input, so that consumers do not get a Home
   # Manager in their lock file. Nothing but this check evaluates it. The Home
-  # Manager in nixpkgs 26.05 is too old: it has no lib.hm.mcp. The weekly update
-  # does not move this pin.
+  # Manager in nixpkgs is too old: it has no lib.hm.mcp. The pin is on master,
+  # the branch for nixos-unstable. The weekly update does not move this pin.
   home-manager = builtins.fetchTarball {
-    url = "https://github.com/nix-community/home-manager/archive/8427ce843886296bcba163ed3c6ed4368a676362.tar.gz";
-    sha256 = "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=";
+    url = "https://github.com/nix-community/home-manager/archive/6249d08823f93dc35cb6fdfaeab58acce9de216a.tar.gz";
+    sha256 = "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=";
   };
 
   filesOf =

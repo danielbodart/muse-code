@@ -2,7 +2,7 @@
   description = "Meta's Muse Code (muse) for Linux, pinned to Meta's release feed and cross-checked against the bytes";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
   outputs =
